@@ -1,0 +1,19 @@
+{
+  "formatVersion": 1,
+  "tempoBpm": 100,
+  "timeSignature": "4/4",
+  "sources": [
+    { "id": "src-5", "kind": "take", "file": "audio/take-0001.wav", "name": "Toma 1", "frames": 576000, "channels": 1 }
+  ],
+  "master": { "gainDb": 0 },
+  "nextId": 7,
+  "nextZ": 3,
+  "view": {
+    "metronomeEnabled": false,
+    "loopEnabled": false,
+    "loopStartBar": 0,
+    "loopEndBar": 4,
+    "snapEnabled": true,
+    "zoom": 24
+  }
+}
