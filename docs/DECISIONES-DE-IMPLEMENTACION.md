@@ -349,3 +349,33 @@ tarea (`docs/spec/00-indice.md` §6). Cada entrada se añade al final con esta p
 - **Decisión tomada:** `src/core/factory.test.ts` comprueba que cada función de la fábrica que recibe un nombre por defecto (`newPattern`, `newRhythmTrack`, `newAudioTrack` y `newAudioSource`) lo guarda tal cual, tanto en español como en inglés, con los textos de 03 §14.2. La prueba no importa `src/i18n/`. Elegir el número del nombre se sigue probando en `core/commands/`.
 - **Por qué:** es lo único que la fábrica hace con los nombres, y `core/` no puede depender de `i18n/` (04 §9). Es lo más simple que cumple a la vez 08 §4.1 y T-011 (00 §6, paso 2).
 - **Archivos afectados:** `src/core/factory.test.ts`.
+
+## DI-43 · 2026-11-30 · T-012
+- **Hueco o contradicción:** T-012 (09 §5, criterio 1) y 07 §7 piden que `src/core/schema/project-1.schema.json` sea «literalmente» el esquema de 05 §5.2. Pero ese texto tiene tres líneas de más de 100 caracteres, y `npm run lint` ejecuta `prettier --check .` con `printWidth: 100`, así que la comprobación completa (07 §9) no pasaría. Para evitarlo habría que añadir el archivo a `.prettierignore`, que es configuración de 07 §5.4 y ninguna tarea puede tocar (09 §1.3, regla 4).
+- **Decisión tomada:** el archivo contiene exactamente el JSON de 05 §5.2 (las mismas claves, en el mismo orden y con los mismos valores) con el formato que le da Prettier, que solo parte esas tres líneas. `src/core/validate.test.ts` lee el bloque JSON de 05 §5.2 del propio documento y comprueba que su contenido coincide con el del archivo, orden de las claves incluido. `fixtures/projects/demo/project.carabo` sí es una copia literal del texto de 05 §5.3, porque `fixtures/` está fuera de Prettier; la prueba lo compara carácter a carácter.
+- **Por qué:** «literalmente» protege el contenido que usa la validación, y la configuración de 07 §5 no se puede cambiar (09 §1.3). Es lo más simple que cumple las dos cosas (00 §6, paso 2).
+- **Archivos afectados:** `src/core/schema/project-1.schema.json`, `src/core/validate.test.ts`.
+
+## DI-44 · 2026-11-30 · T-012
+- **Hueco o contradicción:** 08 §4.4 pide, para cada invariante de INV-01 a INV-14, un archivo que cumpla el esquema e incumpla solo ese invariante. Con INV-01, INV-03 e INV-12 no es posible, porque el esquema de 05 §5.2 ya exige lo mismo: como mucho 16 pistas (`maxItems: 16`), exactamente 8 filas y entre 1 y 32 patrones por pista de ritmo, y los efectos `[eq, reverb]` en ese orden (`prefixItems`, `minItems` y `maxItems`).
+- **Decisión tomada:** `inv-01.carabo` (17 pistas), `inv-03.carabo` (una pista de ritmo con 7 filas) e `inv-12.carabo` (la reverb antes del ecualizador) incumplen su invariante y, por eso mismo, el esquema. La prueba comprueba que `validate` los rechaza como dañados, que `schemaErrors` no está vacío y que `checkInvariants` señala solo su invariante. Los otros once archivos cumplen el esquema, y su prueba exige además que el motivo del rechazo sea exactamente su invariante. Cada archivo es el proyecto `demo` con un único cambio.
+- **Por qué:** es lo más cercano a 08 §4.4 que permite el esquema, y `checkInvariants` debe detectar esos casos de todos modos, porque T-019 lo aplica a documentos en memoria que no pasan por el esquema (08 §4.2) (00 §6, paso 2).
+- **Archivos afectados:** `fixtures/projects/invalid/inv-01.carabo`, `fixtures/projects/invalid/inv-03.carabo`, `fixtures/projects/invalid/inv-12.carabo`, `src/core/validate.test.ts`.
+
+## DI-45 · 2026-11-30 · T-012
+- **Hueco o contradicción:** 08 §4.2 llama a `checkInvariants(doc)` como si recibiera el documento (`ProjectDoc`), pero INV-14 trata del bucle, que está en el estado de vista (`ViewState`, 05 §3.1), y `projectStore` guarda el documento y la vista por separado.
+- **Decisión tomada:** `checkInvariants(project: ProjectFile)` recibe el documento con su vista. Quien tiene las dos partes por separado llama a `checkInvariants({ ...doc, view })`. Devuelve los identificadores de los invariantes incumplidos (`"INV-07"`…), en orden, y una lista vacía si se cumplen todos.
+- **Por qué:** INV-14 forma parte de los invariantes de 05 §4, que mandan sobre la forma de llamar que sugiere 08 (00 §5, puntos 2 y 7), y `ProjectFile` es el tipo que ya reúne las dos partes, sin un parámetro opcional (00 §6, paso 2).
+- **Archivos afectados:** `src/core/validate.ts`.
+
+## DI-46 · 2026-11-30 · T-012
+- **Hueco o contradicción:** 05 §5.1 dice que cada fila de `steps` va en una sola línea, pero no cómo se escribe esa línea ni si el archivo termina con un salto de línea.
+- **Decisión tomada:** `serialize` escribe lo mismo que `JSON.stringify(project, null, 2)`, salvo cada fila de `steps`, que va en una línea con los valores separados por coma y espacio (`[2, 0, 0, 0]`), como en el ejemplo de 05 §5.3. El texto termina con un único `\n`.
+- **Por qué:** el formato de la fila es el del ejemplo de la propia especificación, y terminar en salto de línea es lo habitual en un archivo de texto. Es lo más simple que cumple 05 §5.1 (00 §6, paso 2).
+- **Archivos afectados:** `src/core/serialize.ts`.
+
+## DI-47 · 2026-11-30 · T-012
+- **Hueco o contradicción:** 07 §2.3 y T-012 piden validar con Ajv (`ajv/dist/2020`), y 07 §7 dice que `core/validate.ts` importa el esquema. Ajv compila el esquema escribiendo código que ejecuta con `new Function`. La política de seguridad de la aplicación compilada (07 §5.6, `csp`: `default-src 'self'`, sin `'unsafe-eval'`) lo prohíbe, así que en el ejecutable compilado la validación lanzará un `EvalError` y no se podrá abrir ningún proyecto (RF-021). En desarrollo no ocurre, porque `devCsp` sí permite `'unsafe-eval'`, y las pruebas automáticas no lo detectan.
+- **Decisión tomada:** T-012 sigue 07 §2.3 y §7 tal cual, con una sola precaución: el validador de Ajv se crea la primera vez que se usa y no al cargar el módulo, para que ese error no impida arrancar el programa. El choque **no se resuelve en esta tarea**. Las dos salidas son: añadir `'unsafe-eval'` al `csp` de `src-tauri/tauri.conf.json`, o generar con Ajv un validador ya compilado (`ajv/dist/standalone`) y guardarlo en el repositorio. Las dos cambian lo que fija la especificación: la primera, la configuración de 07 §5.6, que ninguna tarea puede tocar (09 §1.3, regla 4); la segunda, lo que importa `validate.ts` según 07 §7. Las decide el autor, que lo verá en la solicitud de integración de T-012.
+- **Por qué:** resolverlo exige cambiar configuración protegida o lo que dice 07 §7, y eso no lo puede decidir un agente dentro de una tarea (09 §1.3, regla 4). Se registra aquí y en la solicitud de integración para que no pase desapercibido (00 §6).
+- **Archivos afectados:** `src/core/validate.ts`.

@@ -1,0 +1,351 @@
+{
+  "formatVersion": 1,
+  "tempoBpm": 100,
+  "timeSignature": "4/4",
+  "tracks": [
+    {
+      "id": "trk-1",
+      "type": "rhythm",
+      "name": "Ritmo 1",
+      "colorIndex": 0,
+      "strip": {
+        "gainDb": -3,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "effects": [
+          { "type": "eq", "enabled": false, "lowDb": 0, "midDb": 0, "highDb": 0 },
+          { "type": "reverb", "enabled": false, "amount": 20, "size": 50 }
+        ]
+      },
+      "kitId": "acoustic",
+      "rows": [
+        { "gainDb": 0, "mute": false },
+        { "gainDb": 0, "mute": false },
+        { "gainDb": 0, "mute": false },
+        { "gainDb": -6, "mute": false },
+        { "gainDb": 0, "mute": false },
+        { "gainDb": 0, "mute": false },
+        { "gainDb": 0, "mute": false },
+        { "gainDb": 0, "mute": false }
+      ],
+      "patterns": [
+        {
+          "id": "pat-2",
+          "name": "Patrón 1",
+          "bars": 1,
+          "steps": [
+            [2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0],
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            [2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0],
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+          ]
+        }
+      ],
+      "blocks": [
+        { "id": "blk-3", "patternId": "pat-2", "startBar": 0, "lengthBars": 16, "z": 1 }
+      ]
+    },
+    {
+      "id": "trk-4",
+      "type": "audio",
+      "name": "Audio 1",
+      "colorIndex": 1,
+      "strip": {
+        "gainDb": 0,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "effects": [
+          { "type": "eq", "enabled": false, "lowDb": 0, "midDb": 0, "highDb": 0 },
+          { "type": "reverb", "enabled": true, "amount": 25, "size": 60 }
+        ]
+      },
+      "clips": [
+        {
+          "id": "clip-6",
+          "sourceId": "src-5",
+          "startTick": 15360,
+          "lengthFrames": 573600,
+          "regionStartFrame": 2400,
+          "regionLengthFrames": 573600,
+          "repeat": false,
+          "z": 2
+        }
+      ]
+    },
+    {
+      "id": "trk-7",
+      "type": "audio",
+      "name": "Audio 2",
+      "colorIndex": 2,
+      "strip": {
+        "gainDb": 0,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "effects": [
+          { "type": "eq", "enabled": false, "lowDb": 0, "midDb": 0, "highDb": 0 },
+          { "type": "reverb", "enabled": false, "amount": 20, "size": 50 }
+        ]
+      },
+      "clips": []
+    },
+    {
+      "id": "trk-8",
+      "type": "audio",
+      "name": "Audio 3",
+      "colorIndex": 3,
+      "strip": {
+        "gainDb": 0,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "effects": [
+          { "type": "eq", "enabled": false, "lowDb": 0, "midDb": 0, "highDb": 0 },
+          { "type": "reverb", "enabled": false, "amount": 20, "size": 50 }
+        ]
+      },
+      "clips": []
+    },
+    {
+      "id": "trk-9",
+      "type": "audio",
+      "name": "Audio 4",
+      "colorIndex": 4,
+      "strip": {
+        "gainDb": 0,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "effects": [
+          { "type": "eq", "enabled": false, "lowDb": 0, "midDb": 0, "highDb": 0 },
+          { "type": "reverb", "enabled": false, "amount": 20, "size": 50 }
+        ]
+      },
+      "clips": []
+    },
+    {
+      "id": "trk-10",
+      "type": "audio",
+      "name": "Audio 5",
+      "colorIndex": 5,
+      "strip": {
+        "gainDb": 0,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "effects": [
+          { "type": "eq", "enabled": false, "lowDb": 0, "midDb": 0, "highDb": 0 },
+          { "type": "reverb", "enabled": false, "amount": 20, "size": 50 }
+        ]
+      },
+      "clips": []
+    },
+    {
+      "id": "trk-11",
+      "type": "audio",
+      "name": "Audio 6",
+      "colorIndex": 6,
+      "strip": {
+        "gainDb": 0,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "effects": [
+          { "type": "eq", "enabled": false, "lowDb": 0, "midDb": 0, "highDb": 0 },
+          { "type": "reverb", "enabled": false, "amount": 20, "size": 50 }
+        ]
+      },
+      "clips": []
+    },
+    {
+      "id": "trk-12",
+      "type": "audio",
+      "name": "Audio 7",
+      "colorIndex": 7,
+      "strip": {
+        "gainDb": 0,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "effects": [
+          { "type": "eq", "enabled": false, "lowDb": 0, "midDb": 0, "highDb": 0 },
+          { "type": "reverb", "enabled": false, "amount": 20, "size": 50 }
+        ]
+      },
+      "clips": []
+    },
+    {
+      "id": "trk-13",
+      "type": "audio",
+      "name": "Audio 8",
+      "colorIndex": 0,
+      "strip": {
+        "gainDb": 0,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "effects": [
+          { "type": "eq", "enabled": false, "lowDb": 0, "midDb": 0, "highDb": 0 },
+          { "type": "reverb", "enabled": false, "amount": 20, "size": 50 }
+        ]
+      },
+      "clips": []
+    },
+    {
+      "id": "trk-14",
+      "type": "audio",
+      "name": "Audio 9",
+      "colorIndex": 1,
+      "strip": {
+        "gainDb": 0,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "effects": [
+          { "type": "eq", "enabled": false, "lowDb": 0, "midDb": 0, "highDb": 0 },
+          { "type": "reverb", "enabled": false, "amount": 20, "size": 50 }
+        ]
+      },
+      "clips": []
+    },
+    {
+      "id": "trk-15",
+      "type": "audio",
+      "name": "Audio 10",
+      "colorIndex": 2,
+      "strip": {
+        "gainDb": 0,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "effects": [
+          { "type": "eq", "enabled": false, "lowDb": 0, "midDb": 0, "highDb": 0 },
+          { "type": "reverb", "enabled": false, "amount": 20, "size": 50 }
+        ]
+      },
+      "clips": []
+    },
+    {
+      "id": "trk-16",
+      "type": "audio",
+      "name": "Audio 11",
+      "colorIndex": 3,
+      "strip": {
+        "gainDb": 0,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "effects": [
+          { "type": "eq", "enabled": false, "lowDb": 0, "midDb": 0, "highDb": 0 },
+          { "type": "reverb", "enabled": false, "amount": 20, "size": 50 }
+        ]
+      },
+      "clips": []
+    },
+    {
+      "id": "trk-17",
+      "type": "audio",
+      "name": "Audio 12",
+      "colorIndex": 4,
+      "strip": {
+        "gainDb": 0,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "effects": [
+          { "type": "eq", "enabled": false, "lowDb": 0, "midDb": 0, "highDb": 0 },
+          { "type": "reverb", "enabled": false, "amount": 20, "size": 50 }
+        ]
+      },
+      "clips": []
+    },
+    {
+      "id": "trk-18",
+      "type": "audio",
+      "name": "Audio 13",
+      "colorIndex": 5,
+      "strip": {
+        "gainDb": 0,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "effects": [
+          { "type": "eq", "enabled": false, "lowDb": 0, "midDb": 0, "highDb": 0 },
+          { "type": "reverb", "enabled": false, "amount": 20, "size": 50 }
+        ]
+      },
+      "clips": []
+    },
+    {
+      "id": "trk-19",
+      "type": "audio",
+      "name": "Audio 14",
+      "colorIndex": 6,
+      "strip": {
+        "gainDb": 0,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "effects": [
+          { "type": "eq", "enabled": false, "lowDb": 0, "midDb": 0, "highDb": 0 },
+          { "type": "reverb", "enabled": false, "amount": 20, "size": 50 }
+        ]
+      },
+      "clips": []
+    },
+    {
+      "id": "trk-20",
+      "type": "audio",
+      "name": "Audio 15",
+      "colorIndex": 7,
+      "strip": {
+        "gainDb": 0,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "effects": [
+          { "type": "eq", "enabled": false, "lowDb": 0, "midDb": 0, "highDb": 0 },
+          { "type": "reverb", "enabled": false, "amount": 20, "size": 50 }
+        ]
+      },
+      "clips": []
+    },
+    {
+      "id": "trk-21",
+      "type": "audio",
+      "name": "Audio 16",
+      "colorIndex": 0,
+      "strip": {
+        "gainDb": 0,
+        "pan": 0,
+        "mute": false,
+        "solo": false,
+        "effects": [
+          { "type": "eq", "enabled": false, "lowDb": 0, "midDb": 0, "highDb": 0 },
+          { "type": "reverb", "enabled": false, "amount": 20, "size": 50 }
+        ]
+      },
+      "clips": []
+    }
+  ],
+  "sources": [
+    { "id": "src-5", "kind": "take", "file": "audio/take-0001.wav", "name": "Toma 1", "frames": 576000, "channels": 1 }
+  ],
+  "master": { "gainDb": 0 },
+  "nextId": 22,
+  "nextZ": 3,
+  "view": {
+    "metronomeEnabled": false,
+    "loopEnabled": false,
+    "loopStartBar": 0,
+    "loopEndBar": 4,
+    "snapEnabled": true,
+    "zoom": 24
+  }
+}

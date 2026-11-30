@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:carabo:schema:project:1",
+  "title": "Archivo de proyecto de Carabo, formatVersion 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "tempoBpm",
+    "timeSignature",
+    "tracks",
+    "sources",
+    "master",
+    "nextId",
+    "nextZ",
+    "view"
+  ],
+  "properties": {
+    "formatVersion": { "const": 1 },
+    "tempoBpm": { "type": "integer", "minimum": 40, "maximum": 240 },
+    "timeSignature": { "enum": ["4/4", "3/4", "6/8"] },
+    "tracks": {
+      "type": "array",
+      "maxItems": 16,
+      "items": { "oneOf": [{ "$ref": "#/$defs/rhythmTrack" }, { "$ref": "#/$defs/audioTrack" }] }
+    },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+    "master": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gainDb"],
+      "properties": { "gainDb": { "$ref": "#/$defs/faderDb" } }
+    },
+    "nextId": { "type": "integer", "minimum": 1 },
+    "nextZ": { "type": "integer", "minimum": 1 },
+    "view": { "$ref": "#/$defs/view" }
+  },
+  "$defs": {
+    "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "faderDb": { "type": "number", "minimum": -60, "maximum": 6, "multipleOf": 0.5 },
+    "eqDb": { "type": "number", "minimum": -12, "maximum": 12, "multipleOf": 0.5 },
+    "percent": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "z": { "type": "integer", "minimum": 1 },
+    "strip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gainDb", "pan", "mute", "solo", "effects"],
+      "properties": {
+        "gainDb": { "$ref": "#/$defs/faderDb" },
+        "pan": { "type": "integer", "minimum": -100, "maximum": 100 },
+        "mute": { "type": "boolean" },
+        "solo": { "type": "boolean" },
+        "effects": {
+          "type": "array",
+          "prefixItems": [{ "$ref": "#/$defs/eq" }, { "$ref": "#/$defs/reverb" }],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "eq": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "enabled", "lowDb", "midDb", "highDb"],
+      "properties": {
+        "type": { "const": "eq" },
+        "enabled": { "type": "boolean" },
+        "lowDb": { "$ref": "#/$defs/eqDb" },
+        "midDb": { "$ref": "#/$defs/eqDb" },
+        "highDb": { "$ref": "#/$defs/eqDb" }
+      }
+    },
+    "reverb": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "enabled", "amount", "size"],
+      "properties": {
+        "type": { "const": "reverb" },
+        "enabled": { "type": "boolean" },
+        "amount": { "$ref": "#/$defs/percent" },
+        "size": { "$ref": "#/$defs/percent" }
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gainDb", "mute"],
+      "properties": {
+        "gainDb": { "type": "integer", "minimum": -48, "maximum": 6 },
+        "mute": { "type": "boolean" }
+      }
+    },
+    "pattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "bars", "steps"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^pat-[1-9][0-9]*$" },
+        "name": { "$ref": "#/$defs/name" },
+        "bars": { "enum": [1, 2, 4] },
+        "steps": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "array",
+            "minItems": 12,
+            "maxItems": 64,
+            "items": { "type": "integer", "minimum": 0, "maximum": 3 }
+          }
+        }
+      }
+    },
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "patternId", "startBar", "lengthBars", "z"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^blk-[1-9][0-9]*$" },
+        "patternId": { "type": "string", "pattern": "^pat-[1-9][0-9]*$" },
+        "startBar": { "type": "integer", "minimum": 0 },
+        "lengthBars": { "type": "integer", "minimum": 1 },
+        "z": { "$ref": "#/$defs/z" }
+      }
+    },
+    "rhythmTrack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "name",
+        "colorIndex",
+        "strip",
+        "kitId",
+        "rows",
+        "patterns",
+        "blocks"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^trk-[1-9][0-9]*$" },
+        "type": { "const": "rhythm" },
+        "name": { "$ref": "#/$defs/name" },
+        "colorIndex": { "type": "integer", "minimum": 0, "maximum": 7 },
+        "strip": { "$ref": "#/$defs/strip" },
+        "kitId": { "enum": ["acoustic", "electronic", "percussion"] },
+        "rows": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": { "$ref": "#/$defs/row" }
+        },
+        "patterns": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": { "$ref": "#/$defs/pattern" }
+        },
+        "blocks": { "type": "array", "items": { "$ref": "#/$defs/block" } }
+      }
+    },
+    "clip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sourceId",
+        "startTick",
+        "lengthFrames",
+        "regionStartFrame",
+        "regionLengthFrames",
+        "repeat",
+        "z"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^clip-[1-9][0-9]*$" },
+        "sourceId": { "type": "string", "pattern": "^src-[1-9][0-9]*$" },
+        "startTick": { "type": "integer", "minimum": 0 },
+        "lengthFrames": { "type": "integer", "minimum": 2400 },
+        "regionStartFrame": { "type": "integer", "minimum": 0 },
+        "regionLengthFrames": { "type": "integer", "minimum": 2400 },
+        "repeat": { "type": "boolean" },
+        "z": { "$ref": "#/$defs/z" }
+      }
+    },
+    "audioTrack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "name", "colorIndex", "strip", "clips"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^trk-[1-9][0-9]*$" },
+        "type": { "const": "audio" },
+        "name": { "$ref": "#/$defs/name" },
+        "colorIndex": { "type": "integer", "minimum": 0, "maximum": 7 },
+        "strip": { "$ref": "#/$defs/strip" },
+        "clips": { "type": "array", "items": { "$ref": "#/$defs/clip" } }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "file", "name", "frames", "channels"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^src-[1-9][0-9]*$" },
+        "kind": { "enum": ["take", "import"] },
+        "file": { "type": "string", "pattern": "^audio/(take|import)-[0-9]{4}\\.wav$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "frames": { "type": "integer", "minimum": 1 },
+        "channels": { "enum": [1, 2] }
+      }
+    },
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metronomeEnabled",
+        "loopEnabled",
+        "loopStartBar",
+        "loopEndBar",
+        "snapEnabled",
+        "zoom"
+      ],
+      "properties": {
+        "metronomeEnabled": { "type": "boolean" },
+        "loopEnabled": { "type": "boolean" },
+        "loopStartBar": { "type": "integer", "minimum": 0 },
+        "loopEndBar": { "type": "integer", "minimum": 1 },
+        "snapEnabled": { "type": "boolean" },
+        "zoom": { "enum": [6, 12, 24, 48, 96, 192] }
+      }
+    }
+  }
+}
